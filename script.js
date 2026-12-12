@@ -113,6 +113,15 @@ function handleAddQuestion(event) {
     showMessage(formMessage, "Please complete every field before adding the question.", "error");
     return;
   }
+  //Written By Me
+  const isDuplicate = questions.some(
+    (item) => ite.questionText.toLowerCase() === questionText.toLowerCase()
+  );
+  if(isDuplicate){
+    showMessage(formMessage,"This question already exists in your bank.","error");
+    return;
+  }
+  //
   questions.push({ id: `${Date.now()}-${Math.random().toString(16).slice(2)}`, subject, questionText, choices, correctAnswer });
   saveQuestions();
   renderQuestions();
