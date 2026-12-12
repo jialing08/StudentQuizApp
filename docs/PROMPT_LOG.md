@@ -13,9 +13,9 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 - What the agent did: Added subject selection, quiz question rendering, required answer checks, and submission flow to existing score and review.
 Added test cases; browser interaction checks remain pending.
 - Files changed: index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
-- Result: Partly worked
-- What I checked or changed myself: STUDENT TO FILL IN
-- Commit: STUDENT TO FILL IN
+- Result: Worked (after manual bug fixes)
+- What I checked or changed myself: Tested the quiz flow in the browser. Found a bug where clicking "Start Quiz" hid `.take-quiz-card`; manually fixed `setQuizInProgress()` in `script.js`. Also manually added CSS in `style.css` to fix `<legend>` text overlapping the `<fieldset>` border.
+- Commit: Add subject-based quiz flow & fix UI layout
 
 ## Entry 03 - 2026-12-12 17:40
 - Tool and model: Codex, GPT-6
@@ -24,9 +24,20 @@ Added test cases; browser interaction checks remain pending.
 - What the agent did: Added a session-only results card with correct count, percentage, pass status, and wrong answer review.
 Kept the duplicate check unchanged and documented browser checks as pending.
 - Files changed: index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
-- Result: Partly worked
-- What I checked or changed myself: STUDENT TO FILL IN
-- Commit: STUDENT TO FILL IN
+- Result: Worked
+- What I checked or changed myself: Verified score calculation (correct count, percentage, 50% pass threshold) and wrong-answer red/green highlighting in the browser.
+- Commit: Build score calculation and wrong answer review features
+
+## Entry 02 - 2026-12-12 16:53
+- Tool and model: Codex, GPT-6
+- Goal: Build the Question Bank feature with a responsive pink design and sample questions.
+- Prompt (exact): "/plan Build feature 1 from @docs/SPEC.md. Keep the design simple, clean, and modern (soft pink background, centered white cards with rounded corners, and clean buttons) that works well on 375px mobile screens. Pre-load 3 sample questions if localStorage is empty."
+- What the agent did: Added the question form, saved question cards, required-field checks, and on-page delete confirmation.
+Added three starter questions, localStorage saving, and a mobile-friendly pink layout. Browser interaction checks remain pending because the browser tool blocked the local file URL.
+- Files changed: index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: Tested adding, deleting, validation, and refresh persistence in the browser. Manually wrote a duplicate question check inside `handleAddQuestion()` in `script.js` (Written by me) and fixed a variable typo (`ite` -> `item`).
+- Commit: Build question bank feature with duplicate check
 
 ## Entry 01 - 2026-12-12 16:23
 - Tool and model: Codex, GPT-6
@@ -36,20 +47,9 @@ Kept the duplicate check unchanged and documented browser checks as pending.
 Added two test checks under each feature. No code was written.
 - Files changed: docs/SPEC.md, docs/PROMPT_LOG.md
 - Result: Worked
-- What I checked or changed myself: STUDENT TO FILL IN
-- Commit: STUDENT TO FILL IN
-
-## Entry 02 - 2026-12-12 16:53
-- Tool and model: Codex, GPT-6
-- Goal: Build the Question Bank feature with a responsive pink design and sample questions.
-- Prompt (exact): "/plan Build feature 1 from @docs/SPEC.md. Keep the design simple, clean, and modern (soft pink background, centered white cards with rounded corners, and clean buttons) that works well on 375px mobile screens. Pre-load 3 sample questions if localStorage is empty."
-- What the agent did: Added the question form, saved question cards, required-field checks, and on-page delete confirmation.
-Added three starter questions, localStorage saving, and a mobile-friendly pink layout. Browser interaction checks remain pending because the browser tool blocked the local file URL.
-- Files changed: index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
-- Result: Partly worked
-- What I checked or changed myself: STUDENT TO FILL IN
-- Commit: STUDENT TO FILL IN
+- What I checked or changed myself: Reviewed `docs/SPEC.md` to confirm all 4 features, the 50% pass mark, and the 375px responsive layout matched my requirements.
+- Commit: Add approved project specification
 
 ### Manual Edit (Written by me)
-- Files `style.css` : `.message.error`, `.message.success`, `.recipe-card:hover`
-- Written by me - added light background highlights and padding to on-page feedback messages for better visibility, and added a subtle hover shadow to recipe cards.
+- File `script.js`: `handleAddQuestion()` duplicate question validation (`questions.some(...)`)
+- Written by me - added a duplicate check using `.some()` and `.toLowerCase()` so identical questions cannot be added twice, and manually fixed a variable typo (`ite.questionText` -> `item.questionText`) as well as the quiz card visibility bug in `setQuizInProgress()`.

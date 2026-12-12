@@ -169,12 +169,14 @@ function cancelDeleteQuestion() {
 }
 
 // Hide the question bank when a quiz is active.
+//Error Written By Me
 function setQuizInProgress(isQuizInProgress) {
-  if (isQuizInProgress) pendingDeleteId = null;
+  if (isQuizInProgress){
+    pendingDeleteId = null;
+    deleteConfirmation.hidden = true;
+  }
   document.querySelector("#question-bank").hidden = isQuizInProgress;
-  document.querySelector(".bank-card").hidden = isQuizInProgress;
-  deleteConfirmation.hidden = isQuizInProgress;
-  document.querySelector(".take-quiz-card").hidden = isQuizInProgress;
+  document.querySelector("#.bank-card").hidden = isQuizInProgress;
 }
 
 // Fill the subject menu using subjects in the question bank.
