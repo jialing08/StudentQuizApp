@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff1f4">
+  <title>Subject Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-heading">
+      <p class="eyebrow">Diploma study helper</p>
+      <h1>Subject Quiz App</h1>
+      <p class="intro">Build a question bank for your study subjects.</p>
+    </header>
+
+    <section class="card form-card" id="question-bank" aria-labelledby="form-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Question bank</p>
+          <h2 id="form-title">Add a question</h2>
+        </div>
+      </div>
+
+      <form id="question-form" novalidate>
+        <label class="field-label" for="subject">Subject</label>
+        <input id="subject" name="subject" type="text" placeholder="For example, Biology" required>
+
+        <label class="field-label" for="question-text">Question</label>
+        <textarea id="question-text" name="questionText" rows="3" placeholder="Write your question" required></textarea>
+
+        <fieldset class="choices-fieldset">
+          <legend>Answer choices</legend>
+          <div class="choices-grid">
+            <label class="choice-field"><span>A</span><input name="choiceA" type="text" placeholder="Choice A" required></label>
+            <label class="choice-field"><span>B</span><input name="choiceB" type="text" placeholder="Choice B" required></label>
+            <label class="choice-field"><span>C</span><input name="choiceC" type="text" placeholder="Choice C" required></label>
+            <label class="choice-field"><span>D</span><input name="choiceD" type="text" placeholder="Choice D" required></label>
+          </div>
+        </fieldset>
+
+        <label class="field-label" for="correct-answer">Correct answer</label>
+        <select id="correct-answer" name="correctAnswer" required>
+          <option value="">Choose the correct option</option>
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+          <option value="D">D</option>
+        </select>
+
+        <p class="message" id="form-message" role="status" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">Add question</button>
+      </form>
+    </section>
+
+    <section class="card bank-card" aria-labelledby="bank-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Your saved questions</p>
+          <h2 id="bank-title">Question bank <span class="count-pill" id="question-count">0</span></h2>
+        </div>
+      </div>
+      <p class="message" id="bank-message" role="status" aria-live="polite"></p>
+      <div class="question-list" id="question-list"></div>
+    </section>
+
+    <div class="confirm-panel" id="delete-confirmation" role="group" aria-label="Confirm question deletion" hidden>
+      <p id="confirmation-text">Delete this question?</p>
+      <div class="confirm-actions">
+        <button class="button button-quiet" id="cancel-delete" type="button">Cancel</button>
+        <button class="button button-danger" id="confirm-delete" type="button">Delete question</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

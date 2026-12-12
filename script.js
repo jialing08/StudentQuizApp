@@ -1,0 +1,162 @@
+const storageKey = "subjectQuizQuestions";
+const choiceLetters = ["A", "B", "C", "D"];
+const questionForm = document.querySelector("#question-form");
+const questionList = document.querySelector("#question-list");
+const formMessage = document.querySelector("#form-message");
+const bankMessage = document.querySelector("#bank-message");
+const questionCount = document.querySelector("#question-count");
+const deleteConfirmation = document.querySelector("#delete-confirmation");
+const confirmationText = document.querySelector("#confirmation-text");
+let questions = loadQuestions();
+let pendingDeleteId = null;
+
+// Load saved questions or add sample questions for a new bank.
+function loadQuestions() {
+  const savedQuestions = localStorage.getItem(storageKey);
+  if (savedQuestions) {
+    try {
+      const parsedQuestions = JSON.parse(savedQuestions);
+      if (Array.isArray(parsedQuestions)) return parsedQuestions;
+    } catch {
+      localStorage.removeItem(storageKey);
+    }
+  }
+  const sampleQuestions = [
+    { id: "sample-1", subject: "Biology", questionText: "Which part of a plant absorbs most water from the soil?", choices: { A: "Flower", B: "Root", C: "Stem", D: "Leaf" }, correctAnswer: "B" },
+    { id: "sample-2", subject: "Mathematics", questionText: "What is 12 multiplied by 3?", choices: { A: "24", B: "30", C: "36", D: "42" }, correctAnswer: "C" },
+    { id: "sample-3", subject: "Computer Science", questionText: "Which of these is used to store a value in JavaScript?", choices: { A: "variable", B: "browser", C: "pixel", D: "folder" }, correctAnswer: "A" }
+  ];
+  localStorage.setItem(storageKey, JSON.stringify(sampleQuestions));
+  return sampleQuestions;
+}
+
+// Save the current question bank in this browser.
+function saveQuestions() {
+  localStorage.setItem(storageKey, JSON.stringify(questions));
+}
+
+// Show a clear success or error message on the page.
+function showMessage(element, message, type) {
+  element.textContent = message;
+  element.className = `message ${type}`;
+}
+
+// Create and display the saved question cards.
+function renderQuestions() {
+  questionList.replaceChildren();
+  questionCount.textContent = questions.length;
+  if (questions.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "empty-state";
+    emptyMessage.textContent = "No questions yet. Add your first question above.";
+    questionList.append(emptyMessage);
+    return;
+  }
+  // Add each saved question card to the visible list.
+  questions.forEach((question) => questionList.append(createQuestionCard(question)));
+}
+
+// Build one question card using text-safe page elements.
+function createQuestionCard(question) {
+  const card = document.createElement("article");
+  card.className = "question-card";
+  const subject = document.createElement("p");
+  subject.className = "question-meta";
+  subject.textContent = question.subject;
+  const prompt = document.createElement("p");
+  prompt.className = "question-prompt";
+  prompt.textContent = question.questionText;
+  const answers = document.createElement("ul");
+  answers.className = "answer-list";
+  // Add each of the four answer choices to the card.
+  choiceLetters.forEach((letter) => answers.append(createAnswerItem(question, letter)));
+  const deleteButton = document.createElement("button");
+  deleteButton.className = "delete-button";
+  deleteButton.type = "button";
+  deleteButton.textContent = "Delete question";
+  // Open the on-page confirmation for this question.
+  deleteButton.addEventListener("click", () => askToDeleteQuestion(question.id));
+  card.append(subject, prompt, answers, deleteButton);
+  return card;
+}
+
+// Create one answer row and mark the saved correct option.
+function createAnswerItem(question, letter) {
+  const item = document.createElement("li");
+  item.className = letter === question.correctAnswer ? "answer-item correct" : "answer-item";
+  const badge = document.createElement("span");
+  badge.className = "answer-letter";
+  badge.textContent = letter;
+  const answerText = document.createElement("span");
+  answerText.textContent = question.choices[letter];
+  item.append(badge, answerText);
+  if (letter === question.correctAnswer) {
+    const correctTag = document.createElement("span");
+    correctTag.className = "correct-tag";
+    correctTag.textContent = "Correct answer";
+    item.append(correctTag);
+  }
+  return item;
+}
+
+// Check the form and add a complete question to the bank.
+function handleAddQuestion(event) {
+  event.preventDefault();
+  const formData = new FormData(questionForm);
+  const subject = formData.get("subject").trim();
+  const questionText = formData.get("questionText").trim();
+  // Read all four choices from the form.
+  const choices = Object.fromEntries(choiceLetters.map((letter) => [letter, formData.get(`choice${letter}`).trim()]));
+  const correctAnswer = formData.get("correctAnswer");
+  // Make sure every choice contains non-space text.
+  if (!subject || !questionText || choiceLetters.some((letter) => !choices[letter]) || !correctAnswer) {
+    showMessage(formMessage, "Please complete every field before adding the question.", "error");
+    return;
+  }
+  questions.push({ id: `${Date.now()}-${Math.random().toString(16).slice(2)}`, subject, questionText, choices, correctAnswer });
+  saveQuestions();
+  renderQuestions();
+  questionForm.reset();
+  showMessage(formMessage, "Question added to your bank.", "success");
+}
+
+// Ask for confirmation before removing a question.
+function askToDeleteQuestion(questionId) {
+  // Find the question that the student chose to delete.
+  const question = questions.find((item) => item.id === questionId);
+  if (!question) return;
+  pendingDeleteId = questionId;
+  confirmationText.textContent = `Delete this ${question.subject} question?`;
+  deleteConfirmation.hidden = false;
+}
+
+// Remove the question after the student confirms.
+function confirmDeleteQuestion() {
+  // Keep every question except the one being deleted.
+  questions = questions.filter((question) => question.id !== pendingDeleteId);
+  pendingDeleteId = null;
+  saveQuestions();
+  renderQuestions();
+  deleteConfirmation.hidden = true;
+  showMessage(bankMessage, "Question deleted.", "success");
+}
+
+// Close the confirmation without changing the question bank.
+function cancelDeleteQuestion() {
+  pendingDeleteId = null;
+  deleteConfirmation.hidden = true;
+}
+
+// Hide the question bank when a quiz is active.
+function setQuizInProgress(isQuizInProgress) {
+  if (isQuizInProgress) pendingDeleteId = null;
+  document.querySelector("#question-bank").hidden = isQuizInProgress;
+  document.querySelector(".bank-card").hidden = isQuizInProgress;
+  deleteConfirmation.hidden = isQuizInProgress;
+}
+
+questionForm.addEventListener("submit", handleAddQuestion);
+document.querySelector("#confirm-delete").addEventListener("click", confirmDeleteQuestion);
+document.querySelector("#cancel-delete").addEventListener("click", cancelDeleteQuestion);
+window.setQuizInProgress = setQuizInProgress;
+renderQuestions();

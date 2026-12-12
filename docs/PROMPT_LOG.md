@@ -17,6 +17,17 @@ Added two test checks under each feature. No code was written.
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
 
+## Entry 02 - 2026-12-12 16:53
+- Tool and model: Codex, GPT-6
+- Goal: Build the Question Bank feature with a responsive pink design and sample questions.
+- Prompt (exact): "/plan Build feature 1 from @docs/SPEC.md. Keep the design simple, clean, and modern (soft pink background, centered white cards with rounded corners, and clean buttons) that works well on 375px mobile screens. Pre-load 3 sample questions if localStorage is empty."
+- What the agent did: Added the question form, saved question cards, required-field checks, and on-page delete confirmation.
+Added three starter questions, localStorage saving, and a mobile-friendly pink layout. Browser interaction checks remain pending because the browser tool blocked the local file URL.
+- Files changed: index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ### Manual Edit (Written by me)
 - Files `style.css` : `.message.error`, `.message.success`, `.recipe-card:hover`
 - Written by me - added light background highlights and padding to on-page feedback messages for better visibility, and added a subtle hover shadow to recipe cards.

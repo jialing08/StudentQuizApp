@@ -1,16 +1,20 @@
-# Test Cases: Recipe Box
+# Test Cases: Subject Quiz App - Feature 1
+
+## Checks run
 
 | # | Test | Steps | Expected result | Result | Bug found by |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Normal input (Add recipe) | Fill in all 5 recipe fields (Title, Category, Cooking time, Ingredients, Steps) and click Save. | Recipe is added to the grid with an on-page success message. | Pass | Agent |
-| 2 | Empty input | Leave one or more required fields blank and click Save. | Friendly error message is shown on the page; no `alert()` pop-up. | Pass | Me |
-| 3 | Wrong input | Enter `0` or a negative number (e.g., `-5`) for cooking time and click Save. | Friendly error message asks for a valid positive number. | Pass | Me |
-| 4 | Delete recipe | Click the Delete button on a recipe card. | Recipe is removed from the grid and `localStorage`. | Pass | Agent |
+| 1 | JavaScript syntax | Run `node --check script.js`. | No syntax errors are reported. | Pass | Agent |
 
-## Bugs found and fixed
-| Bug | Found by (me / agent) | How it was fixed |
-| --- | --- | --- |
-| Entering `0` or `-5` for cooking time still saved the recipe. | Me | Added a validation check (`cookingTime <= 0`) in `saveRecipe()` to show an error message instead of saving. |
-| Empty input showed a browser `alert()` instead of an on-page message. | Me | Removed `alert()` and updated the HTML status banner text directly in `script.js`. |
-| App crashed on first load when `localStorage` was empty (`null`). | Agent | Added an empty array fallback (`|| []`) in `renderRecipes()`. |
-| Recipe card layout broke on narrow phone screens. | Agent | Adjusted the CSS Grid `minmax()` column width in `style.css`. |
+## Browser checks to run
+
+The browser tool blocked opening the local `file:` page, so these interaction checks were not run yet. Open `index.html` in a browser and check:
+
+| # | Test | Steps | Expected result | Result | Bug found by |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Sample questions | Clear the app's localStorage key and refresh. | Three sample questions appear in the bank. | Not run | - |
+| 2 | Add a question | Fill the subject, question, choices A-D, and correct answer, then add it. | The question appears in the list and a success message is shown. | Not run | - |
+| 3 | Empty or whitespace input | Leave a field blank or enter only spaces, then add the question. | An on-page error appears and no question is added. | Not run | - |
+| 4 | Delete confirmation | Choose Delete question, cancel, then try again and confirm. | Cancel keeps the question; confirmation removes it from the list. | Not run | - |
+| 5 | Saved question refresh | Add a question and refresh the page. | The saved question remains in the bank. | Not run | - |
+| 6 | Mobile layout | View the page at 375px wide. | Cards and controls fit the screen without horizontal scrolling. | Not run | - |
