@@ -1,5 +1,10 @@
 const storageKey = "subjectQuizQuestions";
 const choiceLetters = ["A", "B", "C", "D"];
+const loginForm = document.querySelector("#login-form");
+const loginPage = document.querySelector("#login-page");
+const homePage = document.querySelector("#home-page");
+const loginMessage = document.querySelector("#login-message");
+const welcomeMessage = document.querySelector("#welcome-message");
 const questionForm = document.querySelector("#question-form");
 const questionList = document.querySelector("#question-list");
 const formMessage = document.querySelector("#form-message");
@@ -276,6 +281,28 @@ function createReviewCard(question, userAnswer) {
   return card;
 }
 
+// Check the login fields and open the homepage for the student.
+function handleLogin(event) {
+  event.preventDefault();
+  const studentName = loginForm.elements.studentName.value.trim();
+  const password = loginForm.elements.password.value;
+  if (!studentName || password.trim().length < 6) {
+    showMessage(loginMessage, "Enter your name and a password with at least 6 characters.", "error");
+    return;
+  }
+  welcomeMessage.textContent = `Welcome, ${studentName}`;
+  loginPage.hidden = true;
+  homePage.hidden = false;
+}
+
+// Return to the login page and clear the login fields.
+function handleLogout() {
+  loginForm.reset();
+  loginMessage.textContent = "";
+  loginPage.hidden = false;
+  homePage.hidden = true;
+}
+
 questionForm.addEventListener("submit", handleAddQuestion);
 document.querySelector("#confirm-delete").addEventListener("click", confirmDeleteQuestion);
 document.querySelector("#cancel-delete").addEventListener("click", cancelDeleteQuestion);
@@ -283,5 +310,7 @@ window.setQuizInProgress = setQuizInProgress;
 window.showQuizResults = showQuizResults;
 document.querySelector("#start-quiz").addEventListener("click", startQuiz);
 quizForm.addEventListener("submit", submitQuiz);
+loginForm.addEventListener("submit", handleLogin);
+document.querySelector("#logout-button").addEventListener("click", handleLogout);
 renderQuestions();
 renderQuizSubjects();

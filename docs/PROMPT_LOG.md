@@ -4,6 +4,17 @@ Student: Fong Jia Ling | Student ID: E06260671 | Main tool: Antigravity
 
 <!-- Entries start below this line -->
 
+## Entry 16 - 2026-12-12 18:40
+- Tool and model: Codex, GPT-6
+- Goal: Add a student login page and homepage greeting with logout.
+- Prompt (exact): "/plan i need to add a login page before go to homepage . then keep the pink colour card design and do not remove my 4 features . the login page need to let student input StudentName and password then click the login button go inside the hompage show Welcome (Name), with a logout button on the homepage and update docs/TESTS.md and docs/PROMPT_LOG.md"
+- What the agent did: Added a login screen requiring a student name and password of at least six characters, plus a homepage greeting and logout.
+Added login test cases; browser interaction checks remain pending.
+- Files changed: index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 01 - 2026-12-12 16:23
 - Tool and model: Codex, GPT-6
 - Goal: Clarify requirements and write the project specification (`docs/SPEC.md`).

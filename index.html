@@ -10,10 +10,24 @@
 </head>
 <body>
   <main class="page-shell">
+    <section class="card login-card" id="login-page" aria-labelledby="login-title">
+      <div class="section-heading"><div><p class="eyebrow">Welcome back</p><h2 id="login-title">Student Login</h2></div></div>
+      <form id="login-form" novalidate>
+        <label class="field-label" for="student-name">StudentName</label>
+        <input id="student-name" name="studentName" type="text" placeholder="Enter your name" autocomplete="name">
+        <label class="field-label" for="student-password">Password</label>
+        <input id="student-password" name="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+        <p class="message" id="login-message" role="status" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">Login</button>
+      </form>
+    </section>
+    <div id="home-page" hidden>
     <header class="page-heading">
       <p class="eyebrow">Diploma study helper</p>
       <h1>Subject Quiz App</h1>
       <p class="intro">Build a question bank for your study subjects.</p>
+      <p class="welcome-text" id="welcome-message"></p>
+      <button class="button button-quiet logout-button" id="logout-button" type="button">Logout</button>
     </header>
 
     <section class="card form-card" id="question-bank" aria-labelledby="form-title">
@@ -93,6 +107,7 @@
         <button class="button button-quiet" id="cancel-delete" type="button">Cancel</button>
         <button class="button button-danger" id="confirm-delete" type="button">Delete question</button>
       </div>
+    </div>
     </div>
   </main>
 </body>

@@ -1,5 +1,15 @@
 # Test Cases: Subject Quiz App
 
+## Login checks
+
+| Test | Steps | Expected result | Result |
+| --- | --- | --- | --- |
+| Valid login | Enter a student name and a password of 6 or more characters. | Homepage opens and shows “Welcome, (Name)”. | Browser check pending |
+| Empty fields | Submit with name or password missing. | Login is blocked with a friendly on-page message. | Browser check pending |
+| Short password | Enter a password shorter than 6 characters. | Login is blocked with a friendly on-page message. | Browser check pending |
+| Logout | Log in and click Logout. | Homepage hides and login form returns. | Browser check pending |
+| Refresh | Log in and refresh the page. | Login is required again; question bank stays saved. | Browser check pending |
+
 ## Feature 2 checks
 
 | Test | Steps | Expected result | Result |
