@@ -66,6 +66,27 @@
       <div class="question-list" id="question-list"></div>
     </section>
 
+    <section class="card take-quiz-card" id="take-quiz" aria-labelledby="take-quiz-title">
+      <div class="section-heading"><div><p class="eyebrow">Practice time</p><h2 id="take-quiz-title">Take Quiz</h2></div></div>
+      <label class="field-label" for="quiz-subject">Choose a subject</label>
+      <select id="quiz-subject"><option value="all">All Subjects</option></select>
+      <p class="message" id="quiz-message" role="status" aria-live="polite"></p>
+      <button class="button button-primary" id="start-quiz" type="button">Start Quiz</button>
+      <form id="quiz-form" hidden>
+        <div class="question-list" id="quiz-question-list"></div>
+        <p class="message" id="quiz-answer-message" role="status" aria-live="polite"></p>
+        <button class="button button-primary" type="submit">Submit Quiz</button>
+      </form>
+    </section>
+
+    <section class="card results-card" id="quiz-results" aria-labelledby="results-title" hidden>
+      <div class="section-heading"><div><p class="eyebrow">Quiz results</p><h2 id="results-title">Your score</h2></div></div>
+      <p class="score-summary" id="score-summary"></p>
+      <p class="pass-status" id="pass-status" role="status"></p>
+      <h3>Review wrong answers</h3>
+      <div class="question-list" id="wrong-answer-list"></div>
+    </section>
+
     <div class="confirm-panel" id="delete-confirmation" role="group" aria-label="Confirm question deletion" hidden>
       <p id="confirmation-text">Delete this question?</p>
       <div class="confirm-actions">

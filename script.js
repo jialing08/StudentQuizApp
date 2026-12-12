@@ -9,6 +9,16 @@ const deleteConfirmation = document.querySelector("#delete-confirmation");
 const confirmationText = document.querySelector("#confirmation-text");
 let questions = loadQuestions();
 let pendingDeleteId = null;
+const resultsCard = document.querySelector("#quiz-results");
+const scoreSummary = document.querySelector("#score-summary");
+const passStatus = document.querySelector("#pass-status");
+const wrongAnswerList = document.querySelector("#wrong-answer-list");
+const quizSubject = document.querySelector("#quiz-subject");
+const quizMessage = document.querySelector("#quiz-message");
+const quizForm = document.querySelector("#quiz-form");
+const quizQuestionList = document.querySelector("#quiz-question-list");
+const quizAnswerMessage = document.querySelector("#quiz-answer-message");
+let activeQuizQuestions = [];
 
 // Load saved questions or add sample questions for a new bank.
 function loadQuestions() {
@@ -125,6 +135,7 @@ function handleAddQuestion(event) {
   questions.push({ id: `${Date.now()}-${Math.random().toString(16).slice(2)}`, subject, questionText, choices, correctAnswer });
   saveQuestions();
   renderQuestions();
+  renderQuizSubjects();
   questionForm.reset();
   showMessage(formMessage, "Question added to your bank.", "success");
 }
@@ -146,6 +157,7 @@ function confirmDeleteQuestion() {
   pendingDeleteId = null;
   saveQuestions();
   renderQuestions();
+  renderQuizSubjects();
   deleteConfirmation.hidden = true;
   showMessage(bankMessage, "Question deleted.", "success");
 }
@@ -162,10 +174,112 @@ function setQuizInProgress(isQuizInProgress) {
   document.querySelector("#question-bank").hidden = isQuizInProgress;
   document.querySelector(".bank-card").hidden = isQuizInProgress;
   deleteConfirmation.hidden = isQuizInProgress;
+  document.querySelector(".take-quiz-card").hidden = isQuizInProgress;
+}
+
+// Fill the subject menu using subjects in the question bank.
+function renderQuizSubjects() {
+  quizSubject.replaceChildren(new Option("All Subjects", "all"));
+  [...new Set(questions.map((question) => question.subject))].forEach((subject) => quizSubject.add(new Option(subject, subject)));
+}
+
+// Start a quiz with questions for the chosen subject.
+function startQuiz() {
+  activeQuizQuestions = questions.filter((question) => quizSubject.value === "all" || question.subject === quizSubject.value);
+  if (!activeQuizQuestions.length) {
+    showMessage(quizMessage, "There are no questions for this selection yet.", "error");
+    return;
+  }
+  quizQuestionList.replaceChildren(...activeQuizQuestions.map((question, index) => createQuizQuestion(question, index)));
+  quizForm.hidden = false;
+  resultsCard.hidden = true;
+  quizAnswerMessage.textContent = "";
+  setQuizInProgress(true);
+  showMessage(quizMessage, `${activeQuizQuestions.length} questions ready.`, "success");
+}
+
+// Build a multiple-choice question for the active quiz.
+function createQuizQuestion(question, index) {
+  const fieldset = document.createElement("fieldset");
+  fieldset.className = "quiz-question";
+  const legend = document.createElement("legend");
+  legend.textContent = `${index + 1}. ${question.questionText}`;
+  fieldset.append(legend);
+  choiceLetters.forEach((letter) => {
+    const label = document.createElement("label");
+    label.className = "quiz-option";
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = `question-${index}`;
+    input.value = letter;
+    const text = document.createElement("span");
+    text.textContent = `${letter}. ${question.choices[letter]}`;
+    label.append(input, text);
+    fieldset.append(label);
+  });
+  return fieldset;
+}
+
+// Check every quiz answer before showing the score and review.
+function submitQuiz(event) {
+  event.preventDefault();
+  const userAnswers = activeQuizQuestions.map((question, index) => quizForm.elements[`question-${index}`].value);
+  if (userAnswers.some((answer) => !answer)) {
+    showMessage(quizAnswerMessage, "Please answer every question before submitting.", "error");
+    return;
+  }
+  showQuizResults(activeQuizQuestions, userAnswers);
+  quizForm.hidden = true;
+  setQuizInProgress(false);
+  resultsCard.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Show the score and list any answers the student got wrong.
+function showQuizResults(quizQuestions, userAnswers) {
+  const correctCount = quizQuestions.filter((question, index) => userAnswers[index] === question.correctAnswer).length;
+  const percentage = quizQuestions.length ? Math.round((correctCount / quizQuestions.length) * 100) : 0;
+  scoreSummary.textContent = `${correctCount}/${quizQuestions.length} correct — ${percentage}%`;
+  const passed = percentage >= 50;
+  passStatus.textContent = passed ? "Pass" : "Not passed";
+  passStatus.className = passed ? "pass-status" : "pass-status fail";
+  wrongAnswerList.replaceChildren();
+  quizQuestions.forEach((question, index) => {
+    if (userAnswers[index] !== question.correctAnswer) wrongAnswerList.append(createReviewCard(question, userAnswers[index]));
+  });
+  if (!wrongAnswerList.childElementCount) {
+    const message = document.createElement("p");
+    message.className = "empty-state";
+    message.textContent = "No wrong answers to review.";
+    wrongAnswerList.append(message);
+  }
+  resultsCard.hidden = false;
+}
+
+// Build a card showing the student's answer and the correct answer.
+function createReviewCard(question, userAnswer) {
+  const card = document.createElement("article");
+  card.className = "question-card";
+  const prompt = document.createElement("p");
+  prompt.className = "question-prompt";
+  prompt.textContent = question.questionText;
+  const answers = document.createElement("ul");
+  answers.className = "answer-list";
+  [userAnswer, question.correctAnswer].forEach((letter, index) => {
+    const row = document.createElement("li");
+    row.className = index === 0 ? "answer-item wrong" : "answer-item review-correct";
+    row.textContent = `${index === 0 ? "Your answer" : "Correct answer"}: ${letter}. ${question.choices[letter]}`;
+    answers.append(row);
+  });
+  card.append(prompt, answers);
+  return card;
 }
 
 questionForm.addEventListener("submit", handleAddQuestion);
 document.querySelector("#confirm-delete").addEventListener("click", confirmDeleteQuestion);
 document.querySelector("#cancel-delete").addEventListener("click", cancelDeleteQuestion);
 window.setQuizInProgress = setQuizInProgress;
+window.showQuizResults = showQuizResults;
+document.querySelector("#start-quiz").addEventListener("click", startQuiz);
+quizForm.addEventListener("submit", submitQuiz);
 renderQuestions();
+renderQuizSubjects();

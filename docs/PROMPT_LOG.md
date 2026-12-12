@@ -6,6 +6,28 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 
 <!-- Entries start below this line -->
 
+## Entry 04 - 2026-12-12 18:02
+- Tool and model: Codex, GPT-6
+- Goal: Build Take Quiz and connect quiz submission to score and review.
+- Prompt (exact): "/plan Build Feature 2 (Take Quiz) from @docs/SPEC.md and connect it to the existing Score Calculation and Review sections. Add a \"Take Quiz\" card on the page where students can select a subject (or \"All Subjects\") and click \"Start Quiz\" to answer the questions one by one or in a list, then submit to see their score and review. Keep the existing pink card design and do not delete my Question Bank or duplicate check in handleAddQuestion."
+- What the agent did: Added subject selection, quiz question rendering, required answer checks, and submission flow to existing score and review.
+Added test cases; browser interaction checks remain pending.
+- Files changed: index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
+## Entry 03 - 2026-12-12 17:40
+- Tool and model: Codex, GPT-6
+- Goal: Build score calculation and wrong answer review.
+- Prompt (exact): "/plan Build features 3 and 4 from @docs/SPEC.md together (Score Calculation showing both correct count and percentage with a 50% pass mark, and Review Wrong Answers highlighting the user's wrong choice in red and the correct answer in green). Keep the existing clean card design and do not remove my duplicate check in handleAddQuestion."
+- What the agent did: Added a session-only results card with correct count, percentage, pass status, and wrong answer review.
+Kept the duplicate check unchanged and documented browser checks as pending.
+- Files changed: index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 01 - 2026-12-12 16:23
 - Tool and model: Codex, GPT-6
 - Goal: Write the Subject Quiz App specification after collecting requirements.

@@ -1,5 +1,26 @@
 # Test Cases: Subject Quiz App - Feature 1
 
+## Feature 2 checks
+
+| Test | Steps | Expected result | Result |
+| --- | --- | --- | --- |
+| Subject quiz | Select Biology and start. | Only Biology questions appear in added order. | Browser check not run |
+| All subjects | Select All Subjects and start. | All bank questions appear in added order. | Browser check not run |
+| Unanswered question | Start a quiz and submit without choosing all answers. | Submission is blocked with an on-page message. | Browser check not run |
+| Score and review | Answer every question and submit. | Quiz closes and score plus wrong-answer review appears. | Browser check not run |
+| Refresh | Refresh after submission. | Session result is cleared and saved bank remains. | Browser check not run |
+| JavaScript syntax | Run `node --check script.js`. | No syntax errors are reported. | Pass |
+
+## Features 3 and 4 checks
+
+| Test | Steps | Expected result | Result |
+| --- | --- | --- | --- |
+| Score calculation | Call `showQuizResults` with two questions and one correct answer. | Shows 1/2, 50%, and Pass. | Browser check not run |
+| Wrong answer review | Submit one wrong answer using `showQuizResults`. | Question, wrong answer in red, and correct answer in green appear. | Browser check not run |
+| Empty review | Submit all correct answers. | No wrong answers message appears. | Browser check not run |
+| Refresh | Refresh after results appear. | Results are cleared for the session. | Browser check not run |
+| Syntax | Run `node --check script.js`. | No syntax errors. | Pass |
+
 ## Checks run
 
 | # | Test | Steps | Expected result | Result | Bug found by |
