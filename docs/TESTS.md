@@ -40,3 +40,4 @@
 | 5 | Delete confirmation | Choose Delete question, cancel, then try again and confirm. | Cancel keeps the question; confirmation removes it from the list. | Pass | - |
 | 6 | Saved question refresh | Add a question and refresh the page. | The saved question remains in the bank. | Pass | - |
 | 7 | Mobile layout | View the page at 375px wide. | Cards and controls fit the screen without horizontal scrolling. | Pass | - |
+| 8 | Laptop layout | View the page on a 1280px laptop screen. | Cards stay cleanly centered with balanced spacing and no layout breakage. | Pass | - |
