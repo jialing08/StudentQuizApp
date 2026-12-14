@@ -164,3 +164,58 @@ Added login test cases; browser interaction checks remain pending.
 - Result: Worked
 - What I checked or changed myself: Verified all 15 entries are complete, accurate, and contain no `STUDENT TO FILL IN` placeholders.
 - Commit: Final submission
+
+## Entry 17 - 2026-12-14 16:49
+- Tool and model: Codex, GPT-6
+- Goal: Swap the order of Features 2 and 3 in the specification.
+- Prompt (exact): "把features 2 跟features 3 替换位置"
+- What the agent did: Moved Score Calculation to Feature 2 and Take Quiz to Feature 3.
+Kept each feature's details and two test checks together. No code changed.
+- Files changed: docs/SPEC.md, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
+## Entry 18 - 2026-12-14 17:25
+- Tool and model: Codex, GPT-6
+- Goal: Expand the Subject Quiz App with real local accounts, study tools, and a tutorial.
+- Prompt (exact): "currently the web app is not functional and has only bare minimum quiz questions, enhance it further by adding more features such as valid login, registering, sorting the quizzes by category, a tutorial page to teach students with examples, visuals, notes. provide additional features based on modern quiz web app that you know, search for more examples online. make no mistakes."
+- What the agent did: Added a Node.js and SQLite server with salted password hashes, protected sessions, per-student questions, and saved quiz progress; fixed the quiz-start failure.
+Added category search and sorting, 15 starter questions, a visual tutorial, flashcards, missed-question retries, and a progress overview. API and syntax checks passed; browser checks remain pending.
+- Files changed: .gitignore, README.md, index.html, style.css, script.js, server.js, docs/SPEC.md, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
+## Entry 19 - 2026-12-14 17:35
+- Tool and model: Codex, GPT-6
+- Goal: Fix the Downloads copy so `node server.js` can find the backend.
+- Prompt (exact): "module not found node server.js"
+- What the agent did: Found that the Downloads copy was older and did not include `server.js`.
+Synced the updated app and documentation files, then checked the copied server's syntax.
+- Files changed: Downloads copy of app files and docs
+- Result: Worked
+- What I checked or changed myself: Verified `server.js` is present in Downloads and `node --check` passes.
+- Commit: STUDENT TO FILL IN
+
+## Entry 20 - 2026-12-14 17:47
+- Tool and model: Codex, GPT-6
+- Goal: Add visual tutorial illustrations and subtle Anime.js motion.
+- Prompt (exact): "use proper images and visuals to represent the tutorials and guides, the website is now plain and empty, fix it, use animatejs"
+- What the agent did: Added accessible SVG illustrations for the study guide, learning steps, and wrong-answer review, with responsive layouts.
+Bundled Anime.js locally, added reduced-motion-aware card entrances, and documented the visual and motion checks.
+- Files changed: index.html, style.css, script.js, server.js, vendor/anime.umd.min.js, vendor/LICENSE.md, README.md, docs/SPEC.md, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: JavaScript syntax, Anime.js exports, and unique HTML IDs/JavaScript selectors passed. Browser appearance and motion checks remain pending.
+- Commit: STUDENT TO FILL IN
+
+## Entry 21 - 2026-12-14 18:02
+- Tool and model: Codex, GPT-6
+- Goal: Refresh the landing screen and progress dashboard with modern styling and Anime.js.
+- Prompt (exact): "improve the dashboard using modern web design, landing page should also improved using [https://animejs.com/](https://animejs.com/)"
+- What the agent did: Reworked the sign-in landing screen with a responsive welcome illustration and focused account panel. Added a dashboard study hero, decorated progress metrics, and shortcuts to study tools.
+Used the existing local Anime.js bundle for staggered entrances and updated the specification and test notes.
+- Files changed: index.html, style.css, script.js, README.md, docs/SPEC.md, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: JavaScript syntax, direct page selectors, and Anime.js exports passed. Browser visual checks are pending.
+- Commit: STUDENT TO FILL IN

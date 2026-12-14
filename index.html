@@ -6,109 +6,249 @@
   <meta name="theme-color" content="#fff1f4">
   <title>Subject Quiz App</title>
   <link rel="stylesheet" href="style.css">
+  <script src="vendor/anime.umd.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
   <main class="page-shell">
-    <section class="card login-card" id="login-page" aria-labelledby="login-title">
-      <div class="section-heading"><div><p class="eyebrow">Welcome back</p><h2 id="login-title">Student Login</h2></div></div>
-      <form id="login-form" novalidate>
-        <label class="field-label" for="student-name">StudentName</label>
-        <input id="student-name" name="studentName" type="text" placeholder="Enter your name" autocomplete="name">
-        <label class="field-label" for="student-password">Password</label>
-        <input id="student-password" name="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
-        <p class="message" id="login-message" role="status" aria-live="polite"></p>
-        <button class="button button-primary" type="submit">Login</button>
-      </form>
-    </section>
-    <div id="home-page" hidden>
-    <header class="page-heading">
-      <p class="eyebrow">Diploma study helper</p>
-      <h1>Subject Quiz App</h1>
-      <p class="intro">Build a question bank for your study subjects.</p>
-      <p class="welcome-text" id="welcome-message"></p>
-      <button class="button button-quiet logout-button" id="logout-button" type="button">Logout</button>
-    </header>
-
-    <section class="card form-card" id="question-bank" aria-labelledby="form-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Question bank</p>
-          <h2 id="form-title">Add a question</h2>
+    <section class="auth-shell card" id="auth-page" aria-labelledby="auth-title">
+      <section class="auth-story" aria-label="Study app introduction">
+        <p class="eyebrow">A calmer way to study</p>
+        <h1 id="auth-title">Learn a little.<br><span>Remember a lot.</span></h1>
+        <p class="intro">Build confidence one short quiz at a time. Keep your subjects, practice, and progress together.</p>
+        <svg class="auth-illustration" viewBox="0 0 420 270" role="img" aria-labelledby="landing-art-title landing-art-description">
+          <title id="landing-art-title">Study notes and a progress chart</title><desc id="landing-art-description">Open notes, a pencil, and a rising chart illustrate steady study progress.</desc>
+          <circle cx="212" cy="139" r="111" fill="#ffe8ef"/><circle cx="327" cy="64" r="27" fill="#fff1bd"/>
+          <path d="M318 64h18m-9-9v18M83 85h12m-6-6v12" stroke="#d94f7c" stroke-width="4" stroke-linecap="round"/>
+          <rect x="74" y="81" width="160" height="135" rx="17" fill="#fff" stroke="#efc9d6" stroke-width="3" transform="rotate(-7 74 81)"/>
+          <path d="M99 117l16 17 31-35m-41 55h78m-78 18h61" fill="none" stroke="#d94f7c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="219" y="96" width="135" height="104" rx="16" fill="#fff" stroke="#efc9d6" stroke-width="3"/>
+          <path d="M244 171l24-22 21 12 34-39" fill="none" stroke="#65a87a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M310 122h13v13" fill="none" stroke="#65a87a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M120 228h171" stroke="#b93462" stroke-width="8" stroke-linecap="round"/><path d="M148 221l-8 28m119-28 9 28" stroke="#b93462" stroke-width="7" stroke-linecap="round"/>
+          <path d="M169 75l57-35 10 17-57 35z" fill="#f2c25b" stroke="#b58135" stroke-width="2"/><path d="M169 75l-5 21 20-9" fill="#f2c25b" stroke="#b58135" stroke-width="2"/>
+        </svg>
+        <ul class="auth-benefits"><li><span>✓</span> Make your own question bank</li><li><span>✓</span> Practise by subject</li><li><span>✓</span> Learn from every attempt</li></ul>
+      </section>
+      <section class="auth-form-panel" aria-label="Student account access">
+        <div class="auth-brand"><span class="brand-mark" aria-hidden="true">S</span><span>Study space</span></div>
+        <p class="eyebrow">Your next study session</p>
+        <div class="auth-tabs" role="group" aria-label="Account options">
+          <button class="tab-button active" id="show-login" type="button">Sign in</button>
+          <button class="tab-button" id="show-register" type="button">Create account</button>
         </div>
-      </div>
+        <form id="login-form" novalidate>
+          <h2>Welcome back</h2><p class="form-intro">Pick up where you left off.</p>
+          <label class="field-label" for="login-email">Email</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required>
+          <label class="field-label" for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <p class="message" id="login-message" role="status" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <form id="register-form" hidden novalidate>
+          <h2>Create your student account</h2><p class="form-intro">Your own space for questions and progress.</p>
+          <label class="field-label" for="register-name">Student name</label>
+          <input id="register-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+          <label class="field-label" for="register-email">Email</label>
+          <input id="register-email" name="email" type="email" autocomplete="email" required>
+          <label class="field-label" for="register-password">Password</label>
+          <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <label class="field-label" for="register-confirm">Confirm password</label>
+          <input id="register-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+          <p class="form-hint">Use 8 to 72 characters. Your password is stored as a salted hash on the server.</p>
+          <p class="message" id="register-message" role="status" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">Create account <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-footnote">Private practice, saved to this app.</p>
+      </section>
+    </section>
 
-      <form id="question-form" novalidate>
-        <label class="field-label" for="subject">Subject</label>
-        <input id="subject" name="subject" type="text" placeholder="For example, Biology" required>
+    <div id="app-page" hidden>
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Diploma study helper</p>
+          <h1>Subject Quiz App</h1>
+          <p class="welcome-text" id="welcome-message"></p>
+        </div>
+        <button class="button button-quiet logout-button" id="logout-button" type="button">Sign out</button>
+      </header>
 
-        <label class="field-label" for="question-text">Question</label>
-        <textarea id="question-text" name="questionText" rows="3" placeholder="Write your question" required></textarea>
+      <nav class="app-nav" aria-label="Main pages">
+        <button class="nav-button active" data-view="dashboard" type="button">Overview</button>
+        <button class="nav-button" data-view="question-bank" type="button">Question bank</button>
+        <button class="nav-button" data-view="take-quiz" type="button">Take quiz</button>
+        <button class="nav-button" data-view="flashcards" type="button">Flashcards</button>
+        <button class="nav-button" data-view="tutorial" type="button">Tutorial</button>
+      </nav>
 
-        <fieldset class="choices-fieldset">
-          <legend>Answer choices</legend>
-          <div class="choices-grid">
-            <label class="choice-field"><span>A</span><input name="choiceA" type="text" placeholder="Choice A" required></label>
-            <label class="choice-field"><span>B</span><input name="choiceB" type="text" placeholder="Choice B" required></label>
-            <label class="choice-field"><span>C</span><input name="choiceC" type="text" placeholder="Choice C" required></label>
-            <label class="choice-field"><span>D</span><input name="choiceD" type="text" placeholder="Choice D" required></label>
+      <section class="app-view" id="dashboard-view" aria-labelledby="dashboard-title">
+        <section class="dashboard-hero card" aria-labelledby="dashboard-title">
+          <div class="dashboard-hero-copy"><p class="eyebrow">Your study space</p><h2 id="dashboard-title">A little progress adds up.</h2>
+            <p>Choose a subject, take a short quiz, and see what you already know.</p>
+            <button class="button button-primary dashboard-start" data-go-view="take-quiz" type="button">Start a quiz <span aria-hidden="true">→</span></button>
           </div>
-        </fieldset>
-
-        <label class="field-label" for="correct-answer">Correct answer</label>
-        <select id="correct-answer" name="correctAnswer" required>
-          <option value="">Choose the correct option</option>
-          <option value="A">A</option>
-          <option value="B">B</option>
-          <option value="C">C</option>
-          <option value="D">D</option>
-        </select>
-
-        <p class="message" id="form-message" role="status" aria-live="polite"></p>
-        <button class="button button-primary" type="submit">Add question</button>
-      </form>
-    </section>
-
-    <section class="card bank-card" aria-labelledby="bank-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Your saved questions</p>
-          <h2 id="bank-title">Question bank <span class="count-pill" id="question-count">0</span></h2>
+          <svg class="dashboard-illustration" viewBox="0 0 300 200" role="img" aria-labelledby="dashboard-art-title dashboard-art-description">
+            <title id="dashboard-art-title">A completed study checklist</title><desc id="dashboard-art-description">A checklist with completed study steps and a growing plant represents progress.</desc>
+            <circle cx="163" cy="101" r="83" fill="#ffe8ef"/><rect x="74" y="34" width="145" height="132" rx="18" fill="#fff" stroke="#efc9d6" stroke-width="3"/>
+            <path d="M96 69l9 9 16-20m-25 49 9 9 16-20m-25 49 9 9 16-20" fill="none" stroke="#65a87a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M143 71h49m-49 29h49m-49 29h36" stroke="#ead5dc" stroke-width="7" stroke-linecap="round"/>
+            <path d="M240 156v-44m0 19c-23-4-31-19-27-31 17 1 29 10 27 31m0-10c1-20 12-30 27-29 3 13-7 27-27 29" fill="none" stroke="#55976b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M224 158h34" stroke="#b58a64" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </section>
+        <div class="stat-grid">
+          <article class="stat-card stat-questions"><span class="stat-icon" aria-hidden="true">✎</span><span>Questions ready</span><strong id="dashboard-question-count">0</strong><small>in your study bank</small></article>
+          <article class="stat-card stat-attempts"><span class="stat-icon" aria-hidden="true">↗</span><span>Quiz attempts</span><strong id="dashboard-attempt-count">0</strong><small>practice sessions</small></article>
+          <article class="stat-card stat-best"><span class="stat-icon" aria-hidden="true">★</span><span>Personal best</span><strong id="dashboard-best-score">0%</strong><small>keep building on it</small></article>
         </div>
-      </div>
-      <p class="message" id="bank-message" role="status" aria-live="polite"></p>
-      <div class="question-list" id="question-list"></div>
-    </section>
+        <section class="card inner-card recent-panel" aria-labelledby="recent-title">
+          <div class="recent-heading"><div><p class="eyebrow">Your momentum</p><h3 id="recent-title">Recent practice</h3></div><span class="recent-badge" aria-hidden="true">LAST 10</span></div>
+          <div id="recent-attempts" class="recent-list"><p class="empty-state">Finish a quiz to see your progress here.</p></div>
+        </section>
+        <div class="quick-links">
+          <button class="button button-quiet dashboard-secondary" data-go-view="tutorial" type="button"><span class="link-icon" aria-hidden="true">✦</span><span><strong>Study smarter</strong><small>Open the visual study guide</small></span><span class="link-arrow" aria-hidden="true">→</span></button>
+          <button class="button button-quiet dashboard-secondary" data-go-view="flashcards" type="button"><span class="link-icon link-icon-blue" aria-hidden="true">▤</span><span><strong>Quick recall</strong><small>Review with flashcards</small></span><span class="link-arrow" aria-hidden="true">→</span></button>
+        </div>
+      </section>
 
-    <section class="card take-quiz-card" id="take-quiz" aria-labelledby="take-quiz-title">
-      <div class="section-heading"><div><p class="eyebrow">Practice time</p><h2 id="take-quiz-title">Take Quiz</h2></div></div>
-      <label class="field-label" for="quiz-subject">Choose a subject</label>
-      <select id="quiz-subject"><option value="all">All Subjects</option></select>
-      <p class="message" id="quiz-message" role="status" aria-live="polite"></p>
-      <button class="button button-primary" id="start-quiz" type="button">Start Quiz</button>
-      <form id="quiz-form" hidden>
-        <div class="question-list" id="quiz-question-list"></div>
-        <p class="message" id="quiz-answer-message" role="status" aria-live="polite"></p>
-        <button class="button button-primary" type="submit">Submit Quiz</button>
-      </form>
-    </section>
+      <section class="app-view" id="question-bank-view" aria-labelledby="bank-title" hidden>
+        <section class="card" id="question-bank" aria-labelledby="form-title">
+          <div class="section-heading"><div><p class="eyebrow">Grow your study set</p><h2 id="form-title">Add a question</h2></div></div>
+          <form id="question-form" novalidate>
+            <label class="field-label" for="subject">Category / subject</label>
+            <input id="subject" name="subject" maxlength="60" placeholder="For example, Biology" required>
+            <label class="field-label" for="question-text">Question</label>
+            <textarea id="question-text" name="questionText" rows="3" maxlength="500" placeholder="Write your question" required></textarea>
+            <fieldset class="choices-fieldset"><legend>Answer choices</legend>
+              <div class="choices-grid">
+                <label class="choice-field"><span>A</span><input name="choiceA" maxlength="200" placeholder="Choice A" required></label>
+                <label class="choice-field"><span>B</span><input name="choiceB" maxlength="200" placeholder="Choice B" required></label>
+                <label class="choice-field"><span>C</span><input name="choiceC" maxlength="200" placeholder="Choice C" required></label>
+                <label class="choice-field"><span>D</span><input name="choiceD" maxlength="200" placeholder="Choice D" required></label>
+              </div>
+            </fieldset>
+            <label class="field-label" for="correct-answer">Correct answer</label>
+            <select id="correct-answer" name="correctAnswer" required><option value="">Choose an option</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+            <p class="message" id="form-message" role="status" aria-live="polite"></p>
+            <button class="button button-primary" type="submit">Add question</button>
+          </form>
+        </section>
+        <section class="card bank-card" aria-labelledby="saved-title">
+          <div class="section-heading"><div><p class="eyebrow">Your saved set</p><h2 id="saved-title">Question bank <span class="count-pill" id="question-count">0</span></h2></div></div>
+          <div class="filter-row">
+            <label class="field-label" for="bank-category-filter">Category</label>
+            <select id="bank-category-filter"><option value="all">All categories</option></select>
+            <label class="field-label" for="question-search">Search</label>
+            <input id="question-search" type="search" placeholder="Find a question">
+          </div>
+          <p class="message" id="bank-message" role="status" aria-live="polite"></p>
+          <div class="question-list" id="question-list"></div>
+        </section>
+        <div class="confirm-panel" id="delete-confirmation" role="group" aria-label="Confirm question deletion" hidden>
+          <p id="confirmation-text">Delete this question?</p>
+          <div class="confirm-actions"><button class="button button-quiet" id="cancel-delete" type="button">Cancel</button><button class="button button-danger" id="confirm-delete" type="button">Delete question</button></div>
+        </div>
+      </section>
 
-    <section class="card results-card" id="quiz-results" aria-labelledby="results-title" hidden>
-      <div class="section-heading"><div><p class="eyebrow">Quiz results</p><h2 id="results-title">Your score</h2></div></div>
-      <p class="score-summary" id="score-summary"></p>
-      <p class="pass-status" id="pass-status" role="status"></p>
-      <h3>Review wrong answers</h3>
-      <div class="question-list" id="wrong-answer-list"></div>
-    </section>
+      <section class="app-view" id="take-quiz-view" aria-labelledby="quiz-title" hidden>
+        <section class="card take-quiz-card">
+          <div class="section-heading"><div><p class="eyebrow">Practice what you know</p><h2 id="quiz-title">Take a quiz</h2></div></div>
+          <label class="field-label" for="quiz-subject">Choose a category</label>
+          <select id="quiz-subject"><option value="all">All categories</option></select>
+          <p class="message" id="quiz-message" role="status" aria-live="polite"></p>
+          <button class="button button-primary" id="start-quiz" type="button">Start quiz</button>
+          <form id="quiz-form" hidden>
+            <div class="progress-row"><progress id="quiz-progress" max="100" value="0"></progress><span id="quiz-progress-text">0 answered</span></div>
+            <div class="question-list" id="quiz-question-list"></div>
+            <p class="message" id="quiz-answer-message" role="status" aria-live="polite"></p>
+            <button class="button button-primary" type="submit">Submit quiz</button>
+          </form>
+        </section>
+        <section class="card results-card" id="quiz-results" aria-labelledby="results-title" hidden>
+          <div class="section-heading"><div><p class="eyebrow">Your result</p><h2 id="results-title">Quiz complete</h2></div></div>
+          <p class="score-summary" id="score-summary"></p><p class="pass-status" id="pass-status" role="status"></p>
+          <button class="button button-quiet" id="retry-wrong" type="button" hidden>Retry missed questions</button>
+          <h3>Review answers</h3><div class="question-list" id="wrong-answer-list"></div>
+        </section>
+      </section>
 
-    <div class="confirm-panel" id="delete-confirmation" role="group" aria-label="Confirm question deletion" hidden>
-      <p id="confirmation-text">Delete this question?</p>
-      <div class="confirm-actions">
-        <button class="button button-quiet" id="cancel-delete" type="button">Cancel</button>
-        <button class="button button-danger" id="confirm-delete" type="button">Delete question</button>
-      </div>
+      <section class="app-view" id="flashcards-view" aria-labelledby="flashcards-title" hidden>
+        <section class="card">
+          <div class="section-heading"><div><p class="eyebrow">Quick recall practice</p><h2 id="flashcards-title">Flashcards</h2></div></div>
+          <label class="field-label" for="flashcard-category">Choose a category</label>
+          <select id="flashcard-category"><option value="all">All categories</option></select>
+          <div class="flashcard" id="flashcard-card" aria-live="polite">
+            <p class="eyebrow" id="flashcard-category-label"></p><h3 id="flashcard-question">Choose a category to begin.</h3>
+            <div id="flashcard-answer" hidden><p class="answer-label">Correct answer</p><p id="flashcard-answer-text"></p></div>
+          </div>
+          <p class="progress-copy" id="flashcard-progress">No cards yet.</p>
+          <div class="flashcard-controls"><button class="button button-quiet" id="flashcard-previous" type="button">Previous</button><button class="button button-primary" id="flashcard-reveal" type="button">Show answer</button><button class="button button-quiet" id="flashcard-next" type="button">Next</button></div>
+        </section>
+      </section>
+
+      <section class="app-view" id="tutorial-view" aria-labelledby="tutorial-title" hidden>
+        <section class="card tutorial-hero">
+          <div class="tutorial-hero-copy"><p class="eyebrow">Learn, then practise</p><h2 id="tutorial-title">A simple study guide</h2>
+            <p>Use short notes, worked examples, and memory checks to understand a topic before testing yourself.</p>
+            <div class="guide-pills"><span>Short lessons</span><span>Worked example</span><span>Quick checks</span></div>
+          </div>
+          <svg class="hero-illustration" viewBox="0 0 360 250" role="img" aria-labelledby="guide-art-title guide-art-description">
+            <title id="guide-art-title">A student studying with a book</title><desc id="guide-art-description">A cheerful student reviews a book, with a light bulb and small study stars nearby.</desc>
+            <circle cx="190" cy="128" r="105" fill="#ffe6ee"/><circle cx="285" cy="55" r="23" fill="#fff0bd"/>
+            <path d="M277 55h16m-8-8v16m-113-58v14m-7-7h14M46 123v12m-6-6h12" stroke="#d94f7c" stroke-width="4" stroke-linecap="round"/>
+            <path d="M116 106c19-15 45-15 64 0v76c-19-15-45-15-64 0zm64 0c19-15 45-15 64 0v76c-19-15-45-15-64 0z" fill="#fff" stroke="#cc5279" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M130 122c9-5 18-7 29-6m-29 20c9-5 18-7 29-6m48-8c10-5 20-6 29-5m-29 19c10-5 20-6 29-5" fill="none" stroke="#e5b3c3" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="180" cy="81" r="29" fill="#d98b68"/><path d="M151 80c0-19 13-32 30-32 15 0 27 12 28 29-11-1-20-7-25-15-7 10-18 16-33 18" fill="#513643"/>
+            <path d="M147 111c7-13 18-19 33-19 16 0 29 8 35 22l13 35h-97z" fill="#d94f7c"/><path d="M152 147l-12 30m66-31 12 31" stroke="#a84063" stroke-width="10" stroke-linecap="round"/>
+            <path d="M104 185h153" stroke="#b93462" stroke-width="7" stroke-linecap="round"/><path d="M131 193l-7 25m103-25 7 25" stroke="#b93462" stroke-width="7" stroke-linecap="round"/>
+            <path d="M274 67c-9-10-7-20 3-24 8 7 9 15 2 23 10-7 18-5 20 5-8 7-16 5-22-2" fill="#7ab58d" stroke="#55976b" stroke-width="2"/>
+          </svg>
+        </section>
+        <section class="study-path" aria-label="Three steps for a study session">
+          <article><span class="path-icon">01</span><strong>Learn</strong><small>Read a focused note</small></article><span class="path-arrow" aria-hidden="true">→</span>
+          <article><span class="path-icon">02</span><strong>Practise</strong><small>Recall without looking</small></article><span class="path-arrow" aria-hidden="true">→</span>
+          <article><span class="path-icon">03</span><strong>Review</strong><small>Fix one learning gap</small></article>
+        </section>
+        <section class="card lesson-card" aria-labelledby="recall-title">
+          <p class="eyebrow">Lesson 1</p><h3 id="recall-title">Use active recall</h3>
+          <p>Read a short section, hide it, and try to explain the idea in your own words. Then check what you missed.</p>
+          <div class="study-flow" aria-label="Study flow: read, recall, check, repeat">
+            <div><span>1</span><strong>Read</strong><small>One small idea</small></div><b aria-hidden="true">→</b>
+            <div><span>2</span><strong>Recall</strong><small>Say it from memory</small></div><b aria-hidden="true">→</b>
+            <div><span>3</span><strong>Check</strong><small>Fix one gap</small></div>
+          </div>
+          <aside class="note-box"><strong>Study note</strong><p>Trying to retrieve an answer strengthens memory more than rereading the same page several times.</p></aside>
+        </section>
+        <section class="card lesson-card" aria-labelledby="example-title">
+          <p class="eyebrow">Worked example</p><h3 id="example-title">How photosynthesis works</h3>
+          <p>Plants use light energy to turn water and carbon dioxide into glucose and oxygen.</p>
+          <svg class="lesson-visual" viewBox="0 0 640 190" role="img" aria-labelledby="photosynthesis-title photosynthesis-description">
+            <title id="photosynthesis-title">Photosynthesis inputs and outputs</title><desc id="photosynthesis-description">Sunlight, water, and carbon dioxide enter a leaf. Glucose and oxygen come out.</desc>
+            <rect x="18" y="46" width="154" height="98" rx="22" fill="#fff1f4" stroke="#e7b9c8"/><text x="95" y="83" text-anchor="middle" font-size="17" fill="#7a3650">Sunlight</text><text x="95" y="112" text-anchor="middle" font-size="15" fill="#7a3650">Water + CO₂</text>
+            <path d="M185 95h60m-13-12 13 12-13 12" fill="none" stroke="#cc5279" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="320" cy="95" rx="66" ry="43" fill="#e5f6ec" stroke="#55976b" stroke-width="3"/><path d="M274 117q48-46 92-43m-43 2v41" fill="none" stroke="#55976b" stroke-width="3" stroke-linecap="round"/><text x="320" y="155" text-anchor="middle" font-size="15" fill="#3d7650">Leaf</text>
+            <path d="M395 95h60m-13-12 13 12-13 12" fill="none" stroke="#cc5279" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="470" y="46" width="152" height="98" rx="22" fill="#fff8df" stroke="#e5cf86"/><text x="546" y="83" text-anchor="middle" font-size="17" fill="#715c20">Glucose</text><text x="546" y="112" text-anchor="middle" font-size="15" fill="#715c20">+ Oxygen</text>
+          </svg>
+          <aside class="note-box"><strong>Remember</strong><p>Light provides energy. Carbon dioxide and water are the materials. Glucose stores energy for the plant.</p></aside>
+          <details class="example-check"><summary>Quick check: what gas leaves the leaf?</summary><p>Oxygen is released as one of the products.</p></details>
+        </section>
+        <section class="card lesson-card" aria-labelledby="review-title">
+          <p class="eyebrow">Lesson 2</p><h3 id="review-title">Learn from missed questions</h3>
+          <p>When you miss a question, explain why your choice seemed right, find the clue you missed, then retry it later without looking.</p>
+          <svg class="lesson-visual review-visual" viewBox="0 0 600 150" role="img" aria-labelledby="review-art-title review-art-description">
+            <title id="review-art-title">Turn a missed answer into another learning try</title><desc id="review-art-description">A red wrong answer connects to a green correct answer, then loops back to another practice attempt.</desc>
+            <rect x="18" y="32" width="190" height="76" rx="18" fill="#fff0f0" stroke="#e3a7ad" stroke-width="2"/><text x="113" y="63" text-anchor="middle" font-size="16" fill="#9a3044" font-weight="700">My first try</text><text x="113" y="87" text-anchor="middle" font-size="14" fill="#ad2946">Check the clue</text>
+            <path d="M220 70h74m-14-12 14 12-14 12" fill="none" stroke="#cc5279" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="310" y="32" width="190" height="76" rx="18" fill="#eaf7ee" stroke="#9bc9a7" stroke-width="2"/><text x="405" y="63" text-anchor="middle" font-size="16" fill="#26754a" font-weight="700">Correct idea</text><text x="405" y="87" text-anchor="middle" font-size="14" fill="#26754a">Explain it simply</text>
+            <path d="M406 113c-17 30-115 30-141 1m0 0 1 16m-1-16 16 2" fill="none" stroke="#cc5279" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="565" y="74" text-anchor="middle" font-size="28" fill="#d94f7c">↻</text>
+          </svg>
+          <div class="tip-grid"><article><strong>1. Name the idea</strong><p>What topic is this testing?</p></article><article><strong>2. Find the clue</strong><p>Which word or step points to the answer?</p></article><article><strong>3. Try again</strong><p>Can you explain the correct choice now?</p></article></div>
+        </section>
+      </section>
     </div>
-    </div>
+    <footer class="page-footer"><p>Made for steady practice. Your account data stays in this app's local database.</p></footer>
   </main>
 </body>
 </html>
